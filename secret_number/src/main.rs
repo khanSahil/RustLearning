@@ -7,7 +7,7 @@ fn main() {
 
     let secret_number = rand::rng().random_range(1..=10);
     
-    loop {
+    let x = loop {
         println!("Please enter a valid number");
         
         let mut guess = String::new();
@@ -29,8 +29,9 @@ fn main() {
             Ordering::Equal => 
             {
                 println!("You selected right number, you won..!!");
-                break;
+                break guess
             }
         }
-    }
+    };
+     println!("The value of x is {x}");     // shorter: variable name inside the braces
 }
