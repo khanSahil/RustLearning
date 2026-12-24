@@ -7,11 +7,7 @@ fn main() {
 
 fn heartbeat_failure_tracker(pattern : [bool;10]) -> (i32, i32)
 {
-    println!("Inside the tracker");
-    let mut false_count = 0;
-    let mut total_failure = 0;
-    let mut longest_failure_streak = 0;
-    let mut attempt = 0;
+    let (mut false_count, mut total_failure, mut longest_failure_streak, mut attempt) = (0,0,0,0);
 
     for item in pattern {
         attempt += 1;
