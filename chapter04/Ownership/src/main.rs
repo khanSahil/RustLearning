@@ -36,6 +36,36 @@ fn main() {
     let r2 = &mut mut_string;
 
     println!("r2: {r2}");
+
+    // The Slice Type
+    let test_string = String::from("Hello World");
+    let hello = &test_string[0..5];
+    let world = &test_string[6..11];
+    println!("{hello} {world}");
+
+    let len = test_string.len();
+
+    let hello = &test_string[..5];
+    let world = &test_string[6..len];
+    println!("{hello} {world}");
+
+    let hello_world = &test_string[0..len];
+    println!("{hello_world}");
+    let hello_world = &test_string[..];
+    println!("{hello_world}");
+
+    let first_word = first_word(&test_string);
+    println!("First word : {first_word}");
+}
+
+fn first_word(s : &String) -> &str
+{
+    for (i, &item) in s.as_bytes().iter().enumerate() {
+        if item == b' ' {
+            return &s[0..i];
+        }
+    }
+    &s[..] 
 }
 
 fn calculate_length(s: &mut String) -> usize {
